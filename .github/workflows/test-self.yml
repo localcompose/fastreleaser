@@ -1,0 +1,34 @@
+name: Self-Test (Local Action)
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1️⃣ Checkout repo
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2️⃣ Debug paths (helpful with act)
+      - name: Show repo layout
+        run: |
+          pwd
+          ls -l
+          ls -l action
+
+      # 3️⃣ Test the action via local composite action
+      - name: Test local action
+        uses: ./action
+        with:
+          command: "init"
+        # act may fail here if composite detection fails, see fallback below
+
+      # 4️⃣ Fallback: run CLI directly (works in act and GitHub)
+      - name: Test CLI directly
+        run: |
+          echo "Building FastReleaser CLI"
+          go build -o fastreleaser ./cmd/fastreleaser
+          echo "Running init command directly"
+          ./fastreleaser init

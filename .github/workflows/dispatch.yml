@@ -1,0 +1,17 @@
+name: FastReleaser Dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "fastreleaser subcommand"
+        required: true
+        default: "init"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./action
+        with:
+          command: ${{ github.event.inputs.command }}
